@@ -12,6 +12,7 @@ export function Header() {
         <nav aria-label="Main navigation">
           <Link href="/courses">Courses</Link>
           <Link href="/campus">Campus</Link>
+          <Link className="nav-about" href="/about">About</Link>
           <ContactLink className="button button-small" />
         </nav>
       </div>

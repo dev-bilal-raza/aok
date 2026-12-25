@@ -44,10 +44,11 @@ Not readable: DigiSkills, Udemy, BrainStation, Freelance University. Only some p
 ## Site structure
 
 ```text
-/                     Offer, courses with fee and next batch, how to join, campus, FAQ
+/                     Offer, courses with fee and next batch, how to join, founder, student feedback, campus, FAQ
 /courses              All five courses compared, with who each one suits
 /courses/[slug]       Facts, full syllabus, WhatsApp button for that course
-/campus               Address, map, hours, photos, founder, contact
+/campus               Address, map, hours, photos, contact
+/about                Founder and all student feedback
 ```
 
 Later, once the material exists:
@@ -61,7 +62,7 @@ Decisions behind this:
 
 - **WhatsApp is the enrolment route.** It is how the institute already works. A form would add a second inbox to watch.
 - **No filters, login or online payment.** Five courses do not need them.
-- **About and Contact are one Campus page.** There is not yet enough material for two.
+- **About is its own page.** It was part of Campus until the founder photo and student reviews arrived.
 - **No earnings claims.** LinkedIn mentions $300 to $800 a month. Leave it off unless there is proof.
 - **Supabase stays.** The owner can change a fee or date without a developer.
 
@@ -96,12 +97,14 @@ Decisions behind this:
 - Tariq Road address, opening hours and phone number
 - Joining steps, founder and founding year, in-person classes, and Digital Marketing covering Facebook and Instagram ads
 - Students in the flyer photos are happy to appear
+- All 11 reviewers agreed to be quoted by name
 
 **Still open**
 
-1. Next batch date for each course
-2. Digital Marketing duration
-3. Whether there is a separate registration fee
+1. Students in the group photos agree to appear (photos held back until then)
+2. Next batch date for each course
+3. Digital Marketing duration
+4. Whether there is a separate registration fee
 
 The site shows "Ask the campus" for a missing date or duration, so these do not block launch.
 

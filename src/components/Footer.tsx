@@ -18,6 +18,7 @@ export function Footer() {
         <nav aria-label="Footer navigation">
           <Link href="/courses">Courses</Link>
           <Link href="/campus">Campus</Link>
+          <Link href="/about">Founder and students</Link>
         </nav>
         <nav aria-label="Social links">
           <a href={SOCIAL.facebook} target="_blank" rel="noreferrer">Facebook</a>
