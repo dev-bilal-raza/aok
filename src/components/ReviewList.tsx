@@ -6,7 +6,7 @@ export function ReviewList({ reviews, className = "" }: { reviews: Review[]; cla
       {reviews.map((review) => (
         <li key={review.name}>
           <figure className="review">
-            <p className="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+            <p className="stars" role="img" aria-label={`${review.rating} out of 5 stars`}>{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</p>
             <blockquote><p>{review.text}</p></blockquote>
             <figcaption>{review.name}</figcaption>
           </figure>
