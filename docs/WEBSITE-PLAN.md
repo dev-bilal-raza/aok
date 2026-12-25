@@ -97,10 +97,11 @@ Decisions behind this:
 - Tariq Road address, opening hours and phone number
 - Joining steps, founder and founding year, in-person classes, and Digital Marketing covering Facebook and Instagram ads
 - Students in the flyer photos are happy to appear
+- All 11 reviewers agreed to be quoted by name
 
 **Still open**
 
-1. Students in the group photos agree to appear (photos held back until then), and reviewers are happy to be quoted by name
+1. Students in the group photos agree to appear (photos held back until then)
 2. Next batch date for each course
 3. Digital Marketing duration
 4. Whether there is a separate registration fee
