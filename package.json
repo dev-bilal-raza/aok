@@ -7,9 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sql:courses": "node --experimental-strip-types --no-warnings scripts/generate-course-sql.mjs",
+    "sql:check": "node --experimental-strip-types --no-warnings scripts/generate-course-sql.mjs --check"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "5.3.1",
     "@supabase/supabase-js": "2.57.4",
     "next": "16.4.6",
     "react": "19.3.1",
