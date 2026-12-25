@@ -5,12 +5,14 @@ import { notFound } from "next/navigation";
 import { getCourse, validateLocalImagePath } from "@/lib/courses";
 import { formatBatch, formatFee } from "@/lib/format";
 import { SITE_NAME, getAddress, getSiteUrl } from "@/lib/site";
+import { getCourseReviews } from "@/lib/reviews";
 import { getPhone } from "@/lib/whatsapp";
 import { ContactLink } from "@/components/ContactLink";
 import { CourseArt } from "@/components/CourseArt";
 import { Diamonds } from "@/components/Diamonds";
 import { JsonLd } from "@/components/JsonLd";
 import { PreviewNotice } from "@/components/PreviewNotice";
+import { ReviewList } from "@/components/ReviewList";
 import { CatalogueState } from "@/components/States";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -38,6 +40,7 @@ export default async function CoursePage({ params }: Props) {
   const address = getAddress();
   const cover = validateLocalImagePath(course.cover_path);
   const batch = formatBatch(course.next_batch);
+  const reviews = getCourseReviews(course.slug);
   const facts = [
     ["Fee", formatFee(course.fee_pkr) ?? "Ask the campus"],
     ["Duration", course.duration],
@@ -102,6 +105,12 @@ export default async function CoursePage({ params }: Props) {
               <ul>{course.syllabus.map((item) => <li key={item}>{item}</li>)}</ul>
             </section>
           ) : null}
+          {reviews.length > 0 && (
+            <section>
+              <h2>What students say</h2>
+              <ReviewList reviews={reviews} />
+            </section>
+          )}
         </div>
       </div>
       <div className="mobile-contact-bar">

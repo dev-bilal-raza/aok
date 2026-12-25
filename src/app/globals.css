@@ -33,7 +33,7 @@ dd { font-weight: 700; }
 .button:hover { background: #383734; }
 .button-outline { background: transparent; color: var(--ink); }
 .button-outline:hover { background: var(--ink); color: #fff; }
-.button-small { min-height: 44px; padding: 6px 16px; }
+.button-small { min-height: 44px; padding: 6px 16px; white-space: nowrap; }
 .text-link { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; text-decoration-color: var(--marigold); text-decoration-thickness: 3px; }
 .link-row, .actions { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 .actions { gap: 12px; margin-top: 28px; }
@@ -140,6 +140,21 @@ details ul { margin: 0 0 20px; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 494px)); gap: 16px; margin-top: 40px; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
 
+.founder { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); }
+.founder-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: center; padding-block: clamp(40px, 5vw, 64px); }
+.reviews-section { padding-top: 0; }
+.reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0 20px; padding: 0; list-style: none; }
+.review { height: 100%; display: flex; flex-direction: column; margin: 0; border: 3px solid var(--ink); border-radius: 10px; padding: 20px 22px; background: #fff; }
+.review .stars { margin: 0; color: #b97c00; font-size: 1.2rem; line-height: 1; letter-spacing: .1em; }
+.review blockquote { margin: 12px 0 18px; }
+.review blockquote p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.review figcaption { margin-top: auto; font-weight: 800; }
+.reviews-wall { display: block; columns: 3; column-gap: 24px; }
+.reviews-wall li { break-inside: avoid; padding-bottom: 24px; }
+.reviews-wall .review { height: auto; }
+.course-body .reviews { grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0; padding: 0; }
+.course-body .reviews li { margin: 0; }
+
 .site-footer { border-top: 8px solid var(--marigold); }
 .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; padding-block: 40px; }
 .footer-brand p { max-width: 44ch; margin: 0 0 6px; }
@@ -148,13 +163,19 @@ details ul { margin: 0 0 20px; }
 .footer-inner nav a { min-height: 44px; display: inline-flex; align-items: center; }
 
 @media (max-width: 900px) {
-  .hero-inner, .split, .campus-top { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .course-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero-inner, .split, .campus-top, .founder { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .course-hero-inner, .founder-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .founder > img, .founder-hero > img { width: 96%; max-width: 440px; }
+  .reviews { grid-template-columns: minmax(0, 1fr); }
+  .reviews-wall { columns: 2; }
   .hero-art { max-width: 440px; width: 96%; }
   .hero-photos { max-width: 520px; }
   .hero-photos .price-tag { left: 0; }
   .course-grid .course-card, .course-grid-five .course-card:nth-child(-n+2) { grid-column: span 3; }
   .course-grid-five .course-card:last-child { grid-column: span 6; }
+  .course-grid .card-crop, .course-grid-five .course-card:nth-child(-n+2) .card-crop { height: auto; aspect-ratio: 5 / 3; }
+  .course-grid-five .course-card:last-child .card-crop { height: 260px; aspect-ratio: auto; }
+  .header-inner nav { gap: 18px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .faq, .footer-inner { grid-template-columns: minmax(0, 1fr); }
   .course-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -169,14 +190,18 @@ details ul { margin: 0 0 20px; }
 @media (max-width: 560px) {
   .shell { width: calc(100% - 32px); }
   .header-inner { min-height: 64px; }
-  .logo img { width: 132px; }
-  .header-inner nav { gap: 18px; }
+  .logo img { width: 112px; }
   .header-inner nav .button { display: none; }
+  .header-inner nav { gap: 16px; }
+  .reviews-wall { columns: 1; }
   .actions .button { width: 100%; }
   .course-grid .course-card, .course-grid-five .course-card:nth-child(n) { grid-column: 1 / -1; }
-  .course-grid-five .course-card:nth-child(n) .card-crop { height: 200px; }
+  .course-grid-five .course-card:last-child .card-crop { height: auto; aspect-ratio: 5 / 3; }
   .hero-photos .price-tag { padding: 5px 12px; font-size: 1.1rem; }
   .gallery { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 350px) {
+  .header-inner nav > a.nav-about:not(.button) { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-photos > *, .hero-art { animation: drop-in .5s cubic-bezier(.2, .9, .3, 1.2) backwards; }

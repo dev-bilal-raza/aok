@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { CAMPUS_HOURS, CAMPUS_LANDMARK, SOCIAL, getAddress, getMapLink } from "@/lib/site";
 import { getPhone } from "@/lib/whatsapp";
 import { ContactLink } from "@/components/ContactLink";
@@ -35,6 +36,7 @@ export default function CampusPage() {
         <section className="about">
           <h2>About the institute</h2>
           <p>Hamid Tariq founded Art of Freelancing in 2020 to help young people in Pakistan build skills they can use to work as freelancers. Classes are taught face to face, so you can ask questions as you go.</p>
+          <p><Link className="text-link" href="/about">Meet Hamid and our students</Link></p>
           <p>Follow us on <a href={SOCIAL.campusInstagram} target="_blank" rel="noreferrer">Instagram</a>, <a href={SOCIAL.facebook} target="_blank" rel="noreferrer">Facebook</a> or <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer">LinkedIn</a> for batch announcements.</p>
         </section>
         <div className="gallery">

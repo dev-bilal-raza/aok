@@ -111,7 +111,8 @@ Put campus or course photos in `public/images`.
 - Without a cover, the course shows its illustration from `src/components/CourseArt.tsx`. New courses get a generic one.
 - The current classroom photos and logo are cropped from the institute's flyers at about 500 px wide. Replace them with originals using the same file names.
 - Use `next/image` for meaningful supplied photos.
-- Do not fabricate campus photography or add earnings, testimonials, or accreditation claims.
+- Do not fabricate campus photography or add earnings or accreditation claims.
+- Student reviews live in `src/lib/reviews.ts`. Add only real ones, in the student's own words.
 
 The one existing address in this README, `183D, Siraj Road, PECHS Block 2, Tariq Road, Karachi`, is an unverified historical contact candidate. It must not appear on the live site until owner-confirmed and placed in `AOF_CAMPUS_ADDRESS`.
 

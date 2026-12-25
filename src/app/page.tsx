@@ -4,12 +4,14 @@ import Link from "next/link";
 import { getCatalogue } from "@/lib/courses";
 import { formatBatch, formatFee } from "@/lib/format";
 import { CAMPUS_HOURS, CAMPUS_LANDMARK, SITE_NAME, SOCIAL, getAddress, getMapLink, getSiteUrl } from "@/lib/site";
+import { FEATURED_REVIEWS } from "@/lib/reviews";
 import { getPhone } from "@/lib/whatsapp";
 import { ContactLink } from "@/components/ContactLink";
 import { CourseList } from "@/components/CourseList";
 import { Diamonds } from "@/components/Diamonds";
 import { JsonLd } from "@/components/JsonLd";
 import { PreviewNotice } from "@/components/PreviewNotice";
+import { ReviewList } from "@/components/ReviewList";
 
 export const metadata: Metadata = {
   title: { absolute: "Freelancing courses in Karachi | Art of Freelancing" },
@@ -45,6 +47,8 @@ export default async function Home() {
         url: getSiteUrl(),
         logo: `${getSiteUrl()}/images/logo.png`,
         sameAs: Object.values(SOCIAL),
+        foundingDate: "2020",
+        founder: { "@type": "Person", name: "Hamid Tariq" },
         ...(address && { address: { "@type": "PostalAddress", streetAddress: address, addressLocality: "Karachi", addressCountry: "PK" } }),
         ...(getPhone() && { telephone: getPhone()!.href.replace("tel:", "") }),
       }} />
@@ -88,6 +92,21 @@ export default async function Home() {
             <li><h3>Confirm your seat</h3><p>Complete your admission with the campus team and start with the next batch.</p></li>
           </ol>
         </div>
+      </section>
+
+      <section className="section shell split founder" aria-labelledby="founder-title">
+        <div>
+          <h2 id="founder-title">Meet our <span className="brush brush-gold">founder</span></h2>
+          <p className="lead">Hamid Tariq started Art of Freelancing in 2020 to help young people in Pakistan build skills they can use to work as freelancers.</p>
+          <div className="link-row"><Link className="text-link" href="/about">More about Hamid and our students</Link></div>
+        </div>
+        <Image className="tilt" src="/images/founder-hamid-tariq.jpg" alt="Hamid Tariq, founder of Art of Freelancing, at his desk" width={720} height={710} sizes="(max-width: 900px) 100vw, 440px" />
+      </section>
+
+      <section className="section shell reviews-section" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">What students say</h2>
+        <ReviewList reviews={FEATURED_REVIEWS} />
+        <p><Link className="text-link" href="/about#feedback">Read all student feedback</Link></p>
       </section>
 
       <section className="band-orange" id="campus" aria-labelledby="campus-title">
