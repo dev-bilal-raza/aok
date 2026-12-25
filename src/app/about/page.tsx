@@ -29,7 +29,7 @@ export default function AboutPage() {
               <Link className="button button-outline" href="/courses">See courses and fees</Link>
             </div>
           </div>
-          <Image className="tilt" src="/images/founder-hamid-tariq.jpg" alt="Hamid Tariq, founder of Art of Freelancing, at his desk" width={720} height={710} sizes="(max-width: 900px) 100vw, 440px" loading="eager" fetchPriority="high" />
+          <Image className="tilt" src="/images/founder-hamid-tariq.jpg" alt="Hamid Tariq, founder of Art of Freelancing, at his desk" width={720} height={710} quality={90} sizes="(max-width: 480px) 100vw, 440px" loading="eager" fetchPriority="high" />
         </div>
       </section>
 

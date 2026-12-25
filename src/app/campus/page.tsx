@@ -41,8 +41,8 @@ export default function CampusPage() {
           <p>Follow us on <a href={SOCIAL.campusInstagram} target="_blank" rel="noreferrer">Instagram</a>, <a href={SOCIAL.facebook} target="_blank" rel="noreferrer">Facebook</a> or <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer">LinkedIn</a> for batch announcements.</p>
         </section>
         <div className="gallery">
-          <Image src="/images/class-session.jpg" alt="A full classroom watching a projected lesson" width={488} height={202} sizes="(max-width: 640px) 100vw, 50vw" />
-          <Image src="/images/class-instructor.jpg" alt="An instructor speaking to students from a lectern" width={494} height={238} sizes="(max-width: 640px) 100vw, 50vw" />
+          <Image src="/images/class-session.jpg" alt="A full classroom watching a projected lesson" width={976} height={404} quality={90} sizes="(max-width: 560px) 100vw, 494px" />
+          <Image src="/images/class-instructor.jpg" alt="An instructor speaking to students from a lectern" width={988} height={476} quality={90} sizes="(max-width: 560px) 100vw, 494px" />
         </div>
       </div>
     </main>

@@ -172,6 +172,7 @@ details ul { margin: 0 0 20px; }
 @media (max-width: 900px) {
   .hero-inner, .split, .campus-top, .founder { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .course-hero-inner, .founder-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .split > img { max-width: 494px; }
   .founder > img, .founder-hero > img { width: 96%; max-width: 440px; }
   .reviews { grid-template-columns: minmax(0, 1fr); }
   .reviews-wall { columns: 2; }
