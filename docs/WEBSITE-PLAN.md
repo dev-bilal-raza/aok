@@ -89,18 +89,25 @@ Decisions behind this:
 
 ## What the owner must confirm
 
-**Blocks launch**
+**Confirmed, December 2026**
 
-1. Current fees. The flyers are undated: Amazon VA 14,999; Digital Marketing 11,999; QuickBooks 7,999; Upwork 5,999; Data Entry 4,999. Is there a registration fee too?
-2. Durations: 1.5 months for Amazon VA, Upwork and Data Entry; 2 months for QuickBooks. Digital Marketing has none on its flyer.
-3. Next batch date for each course. LinkedIn shows Upwork on Sunday 27 December 2026.
-4. Address. LinkedIn also lists an older-looking Karsaz address.
-5. Hours: Tuesday to Sunday, 10:30 AM to 7:00 PM, closed Monday.
-6. Admission steps as described on the home page.
+- Fees: Amazon VA 14,999; Digital Marketing 11,999; QuickBooks 7,999; Upwork 5,999; Data Entry 4,999
+- Durations: 1.5 months for Amazon VA, Upwork and Data Entry; 2 months for QuickBooks
+- Tariq Road address, opening hours and phone number
+- Joining steps, founder and founding year, in-person classes, and Digital Marketing covering Facebook and Instagram ads
+- Students in the flyer photos are happy to appear
+
+**Still open**
+
+1. Next batch date for each course
+2. Digital Marketing duration
+3. Whether there is a separate registration fee
+
+The site shows "Ask the campus" for a missing date or duration, so these do not block launch.
 
 **Improves the site**
 
-1. Original photos. The current ones are cropped from flyers, about 500 px wide, and look soft on good screens. Confirm the students are happy to appear.
+1. Original photos. The current ones are cropped from flyers, about 500 px wide, and look soft on good screens.
 2. Logo as SVG or a large transparent PNG
 3. Class days and times for each course
 4. Trainer names and backgrounds

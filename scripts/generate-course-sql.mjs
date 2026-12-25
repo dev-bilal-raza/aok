@@ -22,7 +22,7 @@ const json = m=>`'${JSON.stringify(m,null,2).replaceAll("'","''")}'::jsonb`;
 const date = d=>d?`date ${q(d)}`:"null";
 const seed = previewCourses.map(c=>`  (\n    ${q(c.slug)}, ${q(c.title)},\n    ${q(c.summary)},\n    ${q(c.best_for)},\n    ${c.sort_order}, false,\n    ${arr(c.outcomes)},\n    ${arr(c.syllabus)},\n    ${json(c.modules)},\n    ${q(c.duration)}, ${q(c.mode)}, ${q(c.fee_pkr)}, ${date(c.next_batch)}\n  )`).join(",\n");
 output("seed.sql",`-- For a new database. Rows start unpublished and existing rows are never changed.
--- Fees and durations come from undated flyers: confirm them before publishing.
+-- Fees and durations were confirmed in December 2026. Batch dates and the Digital Marketing duration are not set.
 insert into public.courses (
   slug, title, summary, best_for, sort_order, published,
   outcomes, syllabus, modules, duration, mode, fee_pkr, next_batch
@@ -42,7 +42,8 @@ const upd = previewCourses.map(c=>`update public.courses set
   next_batch = coalesce(next_batch, ${date(c.next_batch)})
 where slug = ${q(c.slug)};`).join("\n\n");
 output("update_live_courses.sql",`-- For the existing live database. Run 002_course_modules.sql first.
--- THIS CHANGES PUBLISHED PAGES IMMEDIATELY. Confirm every fee, duration and batch date with the owner first.
+-- THIS CHANGES PUBLISHED PAGES IMMEDIATELY. Fees and durations were confirmed in December 2026.
+-- Batch dates and the Digital Marketing duration are not set: add them in the Table Editor.
 -- Replaces summary, outcomes and syllabus. Fills duration, mode, fee and next batch only where they are empty.
 begin;
 

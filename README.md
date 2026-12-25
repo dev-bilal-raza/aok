@@ -52,7 +52,7 @@ New database, in the SQL Editor:
 
 Existing live database:
 
-1. Confirm fees, durations and batch dates with the owner. The supplied flyers are undated.
+1. Check that the fees in the file are still current. They were confirmed in December 2026.
 2. Run `supabase/migrations/002_course_modules.sql`.
 3. Run `supabase/update_live_courses.sql`. **Published pages change immediately.** It replaces the summary, outcomes and syllabus, and fills duration, mode, fee and next batch only where they are empty.
 

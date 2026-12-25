@@ -1,7 +1,7 @@
 import type { Course, CourseModule } from "./types";
 
 // Topics come from the institute's own course outlines. Fees, durations and mode come from its
-// flyers, and the Upwork batch date from its LinkedIn page. supabase/seed.sql holds the same content.
+// flyers and were confirmed in December 2026. Batch dates and the Digital Marketing duration are pending. supabase/seed.sql holds the same content.
 
 type CourseInput = Omit<Course, "id" | "published" | "cover_path" | "cover_alt" | "syllabus" | "schedule" | "modules"> & {
   modules: CourseModule[];
@@ -134,7 +134,7 @@ const courses: CourseInput[] = [
     duration: "1.5 months",
     mode: "In person",
     fee_pkr: 5999,
-    next_batch: "2026-12-27",
+    next_batch: null,
   },
 ];
 

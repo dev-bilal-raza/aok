@@ -1,5 +1,6 @@
 -- For the existing live database. Run 002_course_modules.sql first.
--- THIS CHANGES PUBLISHED PAGES IMMEDIATELY. Confirm every fee, duration and batch date with the owner first.
+-- THIS CHANGES PUBLISHED PAGES IMMEDIATELY. Fees and durations were confirmed in December 2026.
+-- Batch dates and the Digital Marketing duration are not set: add them in the Table Editor.
 -- Replaces summary, outcomes and syllabus. Fills duration, mode, fee and next batch only where they are empty.
 begin;
 
@@ -423,7 +424,7 @@ update public.courses set
   duration = coalesce(duration, '1.5 months'),
   mode = coalesce(mode, 'In person'),
   fee_pkr = coalesce(fee_pkr, 5999),
-  next_batch = coalesce(next_batch, date '2026-12-27')
+  next_batch = coalesce(next_batch, null)
 where slug = 'upwork-freelancing';
 
 commit;

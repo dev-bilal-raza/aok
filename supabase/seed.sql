@@ -1,5 +1,5 @@
 -- For a new database. Rows start unpublished and existing rows are never changed.
--- Fees and durations come from undated flyers: confirm them before publishing.
+-- Fees and durations were confirmed in December 2026. Batch dates and the Digital Marketing duration are not set.
 insert into public.courses (
   slug, title, summary, best_for, sort_order, published,
   outcomes, syllabus, modules, duration, mode, fee_pkr, next_batch
@@ -415,6 +415,6 @@ insert into public.courses (
     ]
   }
 ]'::jsonb,
-    '1.5 months', 'In person', 5999, date '2026-12-27'
+    '1.5 months', 'In person', 5999, null
   )
 on conflict (slug) do nothing;
