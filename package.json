@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sql:courses": "node --experimental-strip-types --no-warnings scripts/generate-course-sql.mjs",
+    "sql:check": "node --experimental-strip-types --no-warnings scripts/generate-course-sql.mjs --check"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "5.3.1",

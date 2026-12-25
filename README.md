@@ -56,6 +56,8 @@ Existing live database:
 2. Run `supabase/migrations/002_course_modules.sql`.
 3. Run `supabase/update_live_courses.sql`. **Published pages change immediately.** It replaces the summary, outcomes and syllabus, and fills duration, mode, fee and next batch only where they are empty.
 
+Both course SQL files are generated. Edit `src/lib/preview-fixture.ts`, then run `npm run sql:courses`. `npm run sql:check` fails if they are out of date.
+
 The site works before and after the migration, so code and SQL can go out in either order.
 
 The migration creates one `public.courses` table, a UUID key, unique slug, RLS, public `SELECT` grants, and a published-only select policy. Public insert, update, and delete privileges and policies are not granted.
