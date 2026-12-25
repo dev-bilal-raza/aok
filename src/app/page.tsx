@@ -70,9 +70,9 @@ export default async function Home() {
             )}
           </div>
           <div className="hero-photos">
-            <Image src="/images/class-instructor.jpg" alt="An instructor speaking to students from a lectern at the campus" width={494} height={238} sizes="(max-width: 900px) 100vw, 494px" loading="eager" fetchPriority="high" />
+            <Image src="/images/class-instructor.jpg" alt="An instructor speaking to students from a lectern at the campus" width={988} height={476} quality={90} sizes="(max-width: 560px) 100vw, 480px" loading="eager" fetchPriority="high" />
             {lowest && <p className="price-tag">Courses from {lowest}</p>}
-            <Image src="/images/class-students.jpg" alt="Students taking notes during a class" width={494} height={202} sizes="(max-width: 900px) 100vw, 494px" loading="eager" />
+            <Image src="/images/class-students.jpg" alt="Students taking notes during a class" width={988} height={404} quality={90} sizes="(max-width: 560px) 100vw, 480px" loading="eager" />
           </div>
         </div>
       </section>
@@ -100,7 +100,7 @@ export default async function Home() {
           <p className="lead">Hamid Tariq started Art of Freelancing in 2020 to help young people in Pakistan build skills they can use to work as freelancers.</p>
           <div className="link-row"><Link className="text-link" href="/about">More about Hamid and our students</Link></div>
         </div>
-        <Image className="tilt" src="/images/founder-hamid-tariq.jpg" alt="Hamid Tariq, founder of Art of Freelancing, at his desk" width={720} height={710} sizes="(max-width: 900px) 100vw, 440px" />
+        <Image className="tilt" src="/images/founder-hamid-tariq.jpg" alt="Hamid Tariq, founder of Art of Freelancing, at his desk" width={720} height={710} quality={90} sizes="(max-width: 480px) 100vw, 440px" />
       </section>
 
       <section className="section shell reviews-section" aria-labelledby="feedback-title">
@@ -111,7 +111,7 @@ export default async function Home() {
 
       <section className="band-orange" id="campus" aria-labelledby="campus-title">
         <div className="section shell split">
-        <Image className="tilt" src="/images/class-session.jpg" alt="A full classroom watching a projected lesson" width={488} height={202} sizes="(max-width: 900px) 100vw, 488px" />
+        <Image className="tilt" src="/images/class-session.jpg" alt="A full classroom watching a projected lesson" width={976} height={404} quality={90} sizes="(max-width: 560px) 100vw, 494px" />
         <div>
           <h2 id="campus-title">Visit us on Tariq Road</h2>
           {address && <p>{address}<br />{CAMPUS_LANDMARK}</p>}
