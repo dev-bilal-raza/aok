@@ -24,7 +24,10 @@ export function getMapLink(): string | null {
 
 export function getSiteUrl(): string {
   const configured = process.env.AOF_SITE_URL?.trim();
-  if (configured && URL.canParse(configured)) return new URL(configured).origin;
+  if (configured && URL.canParse(configured)) {
+    const { protocol, origin } = new URL(configured);
+    if (protocol === "https:" || protocol === "http:") return origin;
+  }
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   return vercel ? `https://${vercel}` : "http://localhost:3000";
 }

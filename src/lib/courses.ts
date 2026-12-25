@@ -3,7 +3,7 @@ import { cache } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { isDemoEnabled } from "./config";
 import { previewCourses } from "./preview-fixture";
-import type { CatalogueResult, Course } from "./types";
+import type { CatalogueResult, Course, CourseModule } from "./types";
 
 export function validateLocalImagePath(path: string | null): string | null {
   if (!path) return null;
@@ -12,13 +12,23 @@ export function validateLocalImagePath(path: string | null): string | null {
   return path;
 }
 
+/** The owner edits this JSON by hand, so drop anything the page could not render. */
+function normalizeModules(value: unknown): CourseModule[] | null {
+  if (!Array.isArray(value)) return null;
+  const modules = value.flatMap((entry): CourseModule[] => {
+    const { title, topics } = (entry ?? {}) as { title?: unknown; topics?: unknown };
+    if (typeof title !== "string" || !title.trim() || !Array.isArray(topics)) return [];
+    return [{ title, topics: topics.filter((topic): topic is string => typeof topic === "string") }];
+  });
+  return modules.length ? modules : null;
+}
+
 export const getCatalogue = cache(async (): Promise<CatalogueResult> => {
   if (isDemoEnabled()) return { status: "ok", courses: previewCourses, isDemo: true };
 
   const url = process.env.SUPABASE_URL?.trim();
   const key = process.env.SUPABASE_PUBLISHABLE_KEY?.trim();
   if (!url || !key) {
-    if (!process.env.VERCEL_ENV) return { status: "ok", courses: previewCourses, isDemo: false };
     return { status: "missing_config", courses: [], isDemo: false };
   }
 
@@ -32,25 +42,9 @@ export const getCatalogue = cache(async (): Promise<CatalogueResult> => {
       .order("sort_order", { ascending: true })
       .order("title", { ascending: true });
     if (error) return { status: "database_error", courses: [], isDemo: false };
-    if (!data || data.length === 0) {
-      if (!process.env.VERCEL_ENV) return { status: "ok", courses: previewCourses, isDemo: false };
-      return { status: "empty", courses: [], isDemo: false };
-    }
-    const liveCourses = data as Course[];
-    if (!process.env.VERCEL_ENV) {
-      const courses = liveCourses.map((course) => {
-        const preview = previewCourses.find((item) => item.slug === course.slug);
-        if (!preview) return course;
-        return {
-          ...course,
-          summary: course.summary.startsWith("Explore ") ? preview.summary : course.summary,
-          outcomes: course.outcomes?.length ? course.outcomes : preview.outcomes,
-          syllabus: course.syllabus?.length ? course.syllabus : preview.syllabus,
-        };
-      });
-      return { status: "ok", courses, isDemo: false };
-    }
-    return { status: "ok", courses: liveCourses, isDemo: false };
+    if (!data || data.length === 0) return { status: "empty", courses: [], isDemo: false };
+    const courses = (data as Course[]).map((course) => ({ ...course, modules: normalizeModules(course.modules) }));
+    return { status: "ok", courses, isDemo: false };
   } catch {
     return { status: "database_error", courses: [], isDemo: false };
   }
