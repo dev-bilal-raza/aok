@@ -6,13 +6,14 @@ function getNumber(): string | null {
   return isWhatsAppNumberValid(number) ? number : null;
 }
 
-export function getWhatsAppLink(title?: string): string | null {
+export function getWhatsAppLinks(title?: string): { app: string; web: string } | null {
   const number = getNumber();
   if (!number) return null;
   const message = title
     ? `Assalam o Alaikum AOF Karachi! Mujhe ${title} join karna hai. Kya aap next batch, timings, fees aur admission process bata sakte hain?`
     : "Assalam o Alaikum AOF Karachi! Mujhe courses ke baare mein maloomat chahiye. Kya aap next batches, timings aur fees bata sakte hain?";
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  const text = encodeURIComponent(message);
+  return { app: `https://wa.me/${number}?text=${text}`, web: `https://web.whatsapp.com/send?phone=${number}&text=${text}` };
 }
 
 export function getPhone(): { href: string; label: string } | null {
