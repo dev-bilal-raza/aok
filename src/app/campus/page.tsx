@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CAMPUS_HOURS, CAMPUS_LANDMARK, SOCIAL, getAddress, getMapLink } from "@/lib/site";
 import { getPhone } from "@/lib/whatsapp";
+import { CampusVideo } from "@/components/CampusVideo";
 import { ContactLink } from "@/components/ContactLink";
 import { PreviewNotice } from "@/components/PreviewNotice";
 
@@ -31,7 +32,7 @@ export default function CampusPage() {
             </dl>
             <ContactLink />
           </div>
-          <Image className="tilt" src="/images/class-students.jpg" alt="Students taking notes during a class" width={494} height={202} sizes="(max-width: 900px) 100vw, 494px" loading="eager" />
+          <CampusVideo />
         </div>
         <section className="about">
           <h2>About the institute</h2>

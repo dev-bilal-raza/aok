@@ -111,6 +111,7 @@ Put campus or course photos in `public/images`.
 - Without a cover, the course shows its illustration from `src/components/CourseArt.tsx`. New courses get a generic one.
 - The current classroom photos and logo are cropped from the institute's flyers at about 500 px wide. Replace them with originals using the same file names.
 - Use `next/image` for meaningful supplied photos.
+- The campus tour is `public/videos/campus-tour.mp4`, with its opening picture in `public/images/campus-tour-poster.jpg`. If a replacement has no black bars, update the crop on `.campus-video video` in `globals.css`.
 - Do not fabricate campus photography or add earnings or accreditation claims.
 - Student reviews live in `src/lib/reviews.ts`. Add only real ones, in the student's own words.
 
