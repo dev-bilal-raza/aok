@@ -47,7 +47,7 @@ Not readable: DigiSkills, Udemy, BrainStation, Freelance University. Only some p
 /                     Offer, courses with fee and next batch, how to join, founder, student feedback, campus, FAQ
 /courses              All five courses compared, with who each one suits
 /courses/[slug]       Facts, full syllabus, WhatsApp button for that course
-/campus               Address, map, hours, photos, contact
+/campus               Address, map, hours, video tour, photos, contact
 /about                Founder and all student feedback
 ```
 
@@ -98,6 +98,7 @@ Decisions behind this:
 - Joining steps, founder and founding year, in-person classes, and Digital Marketing covering Facebook and Instagram ads
 - Students in the flyer photos are happy to appear
 - All 11 reviewers agreed to be quoted by name
+- Campus video: its claims are accurate and the people in it agreed to appear
 
 **Still open**
 
