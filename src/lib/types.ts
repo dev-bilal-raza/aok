@@ -1,3 +1,5 @@
+export type CourseModule = { title: string; topics: string[] };
+
 export type Course = {
   id: string;
   slug: string;
@@ -13,6 +15,10 @@ export type Course = {
   mode: string | null;
   fee_pkr: number | null;
   next_batch: string | null;
+  // Added by 002_course_modules.sql. Absent until that migration has run.
+  best_for?: string | null;
+  schedule?: string | null;
+  modules?: CourseModule[] | null;
 };
 
 export type CatalogueResult =

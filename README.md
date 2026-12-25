@@ -1,6 +1,6 @@
 # Art of Freelancing Karachi
 
-A Next.js App Router course catalogue for Art of Freelancing Karachi. The live catalogue is read directly from Supabase by Server Components. There is no API route, account system, dashboard, payment flow, enrollment form, or tracking.
+A Next.js App Router website for Art of Freelancing Karachi. The research, site structure and launch checklist are in [docs/WEBSITE-PLAN.md](docs/WEBSITE-PLAN.md). The live catalogue is read directly from Supabase by Server Components. There is no API route, account system, dashboard, payment flow, enrollment form, or tracking.
 
 ## Prerequisites
 
@@ -44,11 +44,19 @@ npm run start
 
 ## Supabase setup
 
-1. Create a Supabase project.
-2. In the SQL Editor, run `supabase/migrations/001_courses.sql`.
-3. Run `supabase/seed.sql`.
-4. For the existing five draft rows, run `supabase/update_course_details.sql` once to add only missing outcomes and syllabus.
-4. The seed is rerunnable and never overwrites existing course rows.
+New database, in the SQL Editor:
+
+1. Run `supabase/migrations/001_courses.sql`.
+2. Run `supabase/migrations/002_course_modules.sql`.
+3. Run `supabase/seed.sql`. It is rerunnable and never overwrites existing rows.
+
+Existing live database:
+
+1. Confirm fees, durations and batch dates with the owner. The supplied flyers are undated.
+2. Run `supabase/migrations/002_course_modules.sql`.
+3. Run `supabase/update_live_courses.sql`. **Published pages change immediately.** It replaces the summary, outcomes and syllabus, and fills duration, mode, fee and next batch only where they are empty.
+
+The site works before and after the migration, so code and SQL can go out in either order.
 
 The migration creates one `public.courses` table, a UUID key, unique slug, RLS, public `SELECT` grants, and a published-only select policy. Public insert, update, and delete privileges and policies are not granted.
 
@@ -57,7 +65,8 @@ The migration creates one `public.courses` table, a UUID key, unique slug, RLS, 
 Use Supabase Table Editor:
 
 1. Open `Table Editor` → `courses`.
-2. Edit approved title, summary, sort order, outcomes, syllabus, duration, mode, fee, next batch, cover fields, or published state.
+2. Edit the title, summary, `best_for`, outcomes, `modules`, duration, `schedule` (class timings), mode, fee, next batch, cover, sort order or published state.
+   `modules` is the full syllabus, as `[{"title": "Module", "topics": ["Topic"]}]`. The older `syllabus` list is shown only when `modules` is empty.
 3. Set `published` to true only after owner approval.
 4. Refresh the Next.js page. The app is dynamically rendered and does not need a rebuild for catalogue edits.
 
@@ -73,6 +82,7 @@ SUPABASE_PUBLISHABLE_KEY=<publishable-key>
 AOF_WHATSAPP_NUMBER=<digits-only>
 AOF_CAMPUS_ADDRESS=<owner-confirmed street address>
 AOF_DEMO_MODE=false
+AOF_SITE_URL=<public address, once a custom domain is connected>
 ```
 
 Use only the Supabase publishable key. Never add or ship a Supabase service-role key.
@@ -96,7 +106,8 @@ Put campus or course photos in `public/images`.
 - Supply an exact `/images/filename.jpg` style `cover_path` in Supabase.
 - Supply a useful short `cover_alt`.
 - Next.js validates that the path remains local to `/images`.
-- Unsupplied covers use original CSS compositions and are decorative.
+- Without a cover, the course shows its illustration from `src/components/CourseArt.tsx`. New courses get a generic one.
+- The current classroom photos and logo are cropped from the institute's flyers at about 500 px wide. Replace them with originals using the same file names.
 - Use `next/image` for meaningful supplied photos.
 - Do not fabricate campus photography or add earnings, testimonials, or accreditation claims.
 

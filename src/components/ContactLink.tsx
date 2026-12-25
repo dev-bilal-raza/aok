@@ -1,6 +1,11 @@
-import { CAMPUS_INSTAGRAM } from "@/lib/whatsapp";
+import { SOCIAL } from "@/lib/site";
+import { getWhatsAppLink } from "@/lib/whatsapp";
 
-export function ContactLink({ href, label = "Ask about this course on WhatsApp", compact = false }: { href: string | null; label?: string; compact?: boolean }) {
-  if (href) return <a className={compact ? "button button-small" : "button"} href={href} target="_blank" rel="noreferrer">{label}</a>;
-  return <a className={compact ? "button button-small" : "button"} href={CAMPUS_INSTAGRAM} target="_blank" rel="noreferrer">Ask about this course on Instagram</a>;
+export function ContactLink({ course, label = "Ask on WhatsApp", className = "button" }: { course?: string; label?: string; className?: string }) {
+  const href = getWhatsAppLink(course);
+  return (
+    <a className={className} href={href ?? SOCIAL.campusInstagram} target="_blank" rel="noreferrer">
+      {href ? label : "Ask on Instagram"}
+    </a>
+  );
 }

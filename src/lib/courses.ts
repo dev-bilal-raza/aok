@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { isDemoEnabled } from "./config";
 import { previewCourses } from "./preview-fixture";
@@ -11,7 +12,7 @@ export function validateLocalImagePath(path: string | null): string | null {
   return path;
 }
 
-export async function getCatalogue(): Promise<CatalogueResult> {
+export const getCatalogue = cache(async (): Promise<CatalogueResult> => {
   if (isDemoEnabled()) return { status: "ok", courses: previewCourses, isDemo: true };
 
   const url = process.env.SUPABASE_URL?.trim();
@@ -25,7 +26,8 @@ export async function getCatalogue(): Promise<CatalogueResult> {
     const supabase = createClient(url, key, { auth: { persistSession: false } });
     const { data, error } = await supabase
       .from("courses")
-      .select("id,slug,title,summary,sort_order,published,cover_path,cover_alt,outcomes,syllabus,duration,mode,fee_pkr,next_batch")
+      // "*" keeps the site working if the code deploys before a column migration runs.
+      .select("*")
       .eq("published", true)
       .order("sort_order", { ascending: true })
       .order("title", { ascending: true });
@@ -52,7 +54,7 @@ export async function getCatalogue(): Promise<CatalogueResult> {
   } catch {
     return { status: "database_error", courses: [], isDemo: false };
   }
-}
+});
 
 export async function getCourse(slug: string): Promise<{ status: "ok"; course: Course; isDemo: boolean } | { status: "not_found" } | { status: "database_error" } | { status: "missing_config" } | { status: "empty" }> {
   const catalogue = await getCatalogue();

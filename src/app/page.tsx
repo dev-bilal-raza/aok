@@ -1,72 +1,114 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { getCatalogue } from "@/lib/courses";
-import { isDemoEnabled } from "@/lib/config";
-import { CatalogueState } from "@/components/States";
-import { CourseVisual } from "@/components/CourseVisual";
+import { formatBatch, formatFee } from "@/lib/format";
+import { CAMPUS_HOURS, CAMPUS_LANDMARK, SITE_NAME, SOCIAL, getAddress, getMapLink, getSiteUrl } from "@/lib/site";
+import { getPhone } from "@/lib/whatsapp";
+import { ContactLink } from "@/components/ContactLink";
+import { CourseList } from "@/components/CourseList";
+import { Diamonds } from "@/components/Diamonds";
+import { JsonLd } from "@/components/JsonLd";
+import { PreviewNotice } from "@/components/PreviewNotice";
 
-export function generateMetadata(): Metadata {
-  return {
-    title: "Courses",
-    description: "Browse course information at Art of Freelancing Karachi.",
-    robots: isDemoEnabled() ? { index: false, follow: false } : undefined,
-  };
-}
+export const metadata: Metadata = {
+  title: { absolute: "Freelancing courses in Karachi | Art of Freelancing" },
+  description: "In-person Amazon VA, digital marketing, QuickBooks, data entry and Upwork courses at our Tariq Road campus in Karachi. See fees and full syllabuses.",
+  alternates: { canonical: "/" },
+};
 
 export default async function Home() {
   const catalogue = await getCatalogue();
-  const demo = isDemoEnabled();
+  const address = getAddress();
+  const map = getMapLink();
+
+  const upcoming = catalogue.courses
+    .filter((course) => formatBatch(course.next_batch))
+    .sort((a, b) => a.next_batch!.localeCompare(b.next_batch!))[0];
+  const fees = catalogue.courses.flatMap((course) => (typeof course.fee_pkr === "number" ? [course.fee_pkr] : []));
+  const lowest = formatFee(fees.length ? Math.min(...fees) : null);
+  const highest = formatFee(fees.length ? Math.max(...fees) : null);
+
+  const faqs = [
+    { q: "Are the classes online?", a: "No. Classes are held in person at our campus on Tariq Road, Karachi." },
+    ...(lowest && highest ? [{ q: "How much do the courses cost?", a: lowest === highest ? `Courses cost ${lowest}.` : `Fees run from ${lowest} to ${highest}, depending on the course. Each course page shows its own fee.` }] : []),
+    { q: "I have no skill yet. Where should I start?", a: "Data Entry & VA covers everyday computer tasks and is the simplest first step. Upwork Freelancing suits you better once you have a skill to offer clients." },
+    { q: "When does the next batch start?", a: "Each course shows its next batch once the date is set. If you do not see a date, message us and we will tell you." },
+  ];
 
   return (
     <main>
-      {demo && (
-        <div className="preview-notice" role="status">
-          <div className="shell">Preview only: sample courses are shown. This page is not indexed.</div>
-        </div>
-      )}
-      <section className="hero shell" aria-labelledby="hero-title">
-        <p className="eyebrow">Karachi campus</p>
-        <h1 id="hero-title">Explore courses at Art of Freelancing Karachi</h1>
-        <p>Browse course summaries and ask the campus for approved intake details.</p>
-        <Link className="button" href="#courses">Browse courses</Link>
-      </section>
-
-      <section className="course-section shell" id="courses" aria-labelledby="courses-title">
-        <div className="section-heading">
-          <p className="eyebrow">Course catalogue</p>
-          <h2 id="courses-title">Available courses</h2>
-        </div>
-        {catalogue.status === "ok" && (
-          <div className="course-grid">
-            {catalogue.courses.map((course) => (
-              <article className="course-card" key={course.id}>
-                <CourseVisual slug={course.slug} title={course.title} coverPath={course.cover_path} coverAlt={course.cover_alt} />
-                <div className="course-card-body">
-                  <h3>{course.title}</h3>
-                  <p>{course.summary}</p>
-                  <Link className="text-link" href={`/courses/${course.slug}`} aria-label={`View details for ${course.title}`}>
-                    View course details
-                  </Link>
-                </div>
-              </article>
-            ))}
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        name: SITE_NAME,
+        url: getSiteUrl(),
+        logo: `${getSiteUrl()}/images/logo.png`,
+        sameAs: Object.values(SOCIAL),
+        ...(address && { address: { "@type": "PostalAddress", streetAddress: address, addressLocality: "Karachi", addressCountry: "PK" } }),
+        ...(getPhone() && { telephone: getPhone()!.href.replace("tel:", "") }),
+      }} />
+      <PreviewNotice />
+      <section className="hero" aria-labelledby="hero-title">
+        <Diamonds />
+        <div className="shell hero-inner">
+          <div>
+            <h1 id="hero-title">Learn a skill you can <span className="brush">freelance</span> with</h1>
+            <p className="lead">Short, in-person courses at our Tariq Road campus in Karachi. Pick a course, check the fee and syllabus, and join the next batch.</p>
+            <div className="actions">
+              <Link className="button" href="#courses">See courses and fees</Link>
+              <ContactLink className="button button-outline" />
+            </div>
+            {upcoming && (
+              <p className="next-batch">
+                Next batch: <Link href={`/courses/${upcoming.slug}`}>{upcoming.title}</Link>, {formatBatch(upcoming.next_batch)}
+              </p>
+            )}
           </div>
-        )}
-        {catalogue.status === "empty" && <CatalogueState type="empty" />}
-        {catalogue.status === "missing_config" && <CatalogueState type="missing_config" />}
-        {catalogue.status === "database_error" && <CatalogueState type="database_error" />}
+          <div className="hero-photos">
+            <Image src="/images/class-instructor.jpg" alt="An instructor speaking to students from a lectern at the campus" width={494} height={238} sizes="(max-width: 900px) 100vw, 494px" loading="eager" fetchPriority="high" />
+            {lowest && <p className="price-tag">Courses from {lowest}</p>}
+            <Image src="/images/class-students.jpg" alt="Students taking notes during a class" width={494} height={202} sizes="(max-width: 900px) 100vw, 494px" loading="eager" />
+          </div>
+        </div>
       </section>
 
-      <section className="campus shell" id="campus" aria-labelledby="campus-title">
-        <div>
-          <p className="eyebrow">Campus</p>
-          <h2 id="campus-title">Art of Freelancing Karachi</h2>
+      <section className="section shell" id="courses" aria-labelledby="courses-title">
+        <h2 id="courses-title">Pick your <span className="brush brush-gold">course</span></h2>
+        <CourseList catalogue={catalogue} />
+        <p><Link className="text-link" href="/courses">Not sure which to pick? Compare who each course suits</Link></p>
+      </section>
+
+      <section className="band-dark" aria-labelledby="join-title">
+        <div className="shell section">
+          <h2 id="join-title">How to join</h2>
+          <ol className="steps">
+            <li><h3>Message us</h3><p>Tell us which course you want. We will share the batch date, class timings and fee.</p></li>
+            <li><h3>Visit the campus</h3><p>See the classroom and ask your questions. We are open {CAMPUS_HOURS.open}.</p></li>
+            <li><h3>Confirm your seat</h3><p>Complete your admission with the campus team and start with the next batch.</p></li>
+          </ol>
         </div>
-        <div className="campus-contact">
-          {process.env.AOF_CAMPUS_ADDRESS?.trim() && (
-            <p><strong>Address</strong><br />{process.env.AOF_CAMPUS_ADDRESS.trim()}</p>
-          )}
-          <p><strong>Course enquiries</strong><br /><a href="https://www.instagram.com/aofkarachicampus/" target="_blank" rel="noreferrer">Contact on Instagram</a></p>
+      </section>
+
+      <section className="band-orange" id="campus" aria-labelledby="campus-title">
+        <div className="section shell split">
+        <Image className="tilt" src="/images/class-session.jpg" alt="A full classroom watching a projected lesson" width={488} height={202} sizes="(max-width: 900px) 100vw, 488px" />
+        <div>
+          <h2 id="campus-title">Visit us on Tariq Road</h2>
+          {address && <p>{address}<br />{CAMPUS_LANDMARK}</p>}
+          <p>{CAMPUS_HOURS.open}<br />{CAMPUS_HOURS.closed}</p>
+          <div className="link-row">
+            {map && <a className="text-link" href={map} target="_blank" rel="noreferrer">Get directions</a>}
+            <Link className="text-link" href="/campus">About the campus</Link>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section className="section shell faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Common questions</h2>
+        <div>
+          {faqs.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
         </div>
       </section>
     </main>
