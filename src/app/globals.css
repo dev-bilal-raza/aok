@@ -55,7 +55,6 @@ dd { font-weight: 700; }
 .hero-photos img { width: 92%; border: 5px solid #fff; box-shadow: 8px 8px 0 var(--ink); }
 .hero-photos img:first-child { transform: rotate(-2.5deg); }
 .hero-photos img:last-child { margin: -14px 0 0 8%; transform: rotate(2deg); }
-.hero-photos .price-tag { position: absolute; z-index: 1; left: -18px; top: 46%; border: 3px solid var(--ink); transform: rotate(-3deg); }
 .next-batch { margin: 26px 0 0; font-weight: 700; }
 
 .brush { display: inline-block; padding: .02em .22em .08em; margin-inline: -.08em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 80' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M8 14 30 9 24 5 120 7 210 3 288 6 280 12 297 17 289 26 299 36 290 45 296 55 284 62 291 70 200 74 110 72 18 77 26 70 5 66 13 56 2 47 11 37 3 27 14 21Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
@@ -178,7 +177,6 @@ details ul { margin: 0 0 20px; }
   .reviews-wall { columns: 2; }
   .hero-art { max-width: 440px; width: 96%; }
   .hero-photos { max-width: 520px; }
-  .hero-photos .price-tag { left: 0; }
   .course-grid .course-card, .course-grid-five .course-card:nth-child(-n+2) { grid-column: span 3; }
   .course-grid-five .course-card:last-child { grid-column: span 6; }
   .course-grid .card-crop, .course-grid-five .course-card:nth-child(-n+2) .card-crop { height: auto; aspect-ratio: 5 / 3; }
@@ -205,7 +203,6 @@ details ul { margin: 0 0 20px; }
   .actions .button { width: 100%; }
   .course-grid .course-card, .course-grid-five .course-card:nth-child(n) { grid-column: 1 / -1; }
   .course-grid-five .course-card:last-child .card-crop { height: auto; aspect-ratio: 5 / 3; }
-  .hero-photos .price-tag { padding: 5px 12px; font-size: 1.1rem; }
   .gallery { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 350px) {
@@ -213,8 +210,7 @@ details ul { margin: 0 0 20px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-photos > *, .hero-art { animation: drop-in .5s cubic-bezier(.2, .9, .3, 1.2) backwards; }
-  .hero-photos > :nth-child(2) { animation-delay: .25s; }
-  .hero-photos > :nth-child(3) { animation-delay: .12s; }
+  .hero-photos > :nth-child(2) { animation-delay: .12s; }
 }
 @keyframes drop-in { from { opacity: 0; translate: 0 24px; } }
 @media (prefers-reduced-motion: reduce) {

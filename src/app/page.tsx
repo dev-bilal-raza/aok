@@ -71,7 +71,6 @@ export default async function Home() {
           </div>
           <div className="hero-photos">
             <Image src="/images/class-instructor.jpg" alt="An instructor speaking to students from a lectern at the campus" width={988} height={476} quality={90} sizes="(max-width: 560px) 100vw, 480px" loading="eager" fetchPriority="high" />
-            {lowest && <p className="price-tag">Courses from {lowest}</p>}
             <Image src="/images/class-students.jpg" alt="Students taking notes during a class" width={988} height={404} quality={90} sizes="(max-width: 560px) 100vw, 480px" loading="eager" />
           </div>
         </div>
